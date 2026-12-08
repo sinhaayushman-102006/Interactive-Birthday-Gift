@@ -1,3 +1,4 @@
+
 name: Deploy Birthday Website
 
 on:
@@ -19,12 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: "Interactive Birthday Gift"
-
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -32,7 +29,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: "Interactive Birthday Gift/package-lock.json"
 
       - name: Install dependencies
         run: npm ci
@@ -40,10 +36,10 @@ jobs:
       - name: Build website
         run: npm run build
 
-      - name: Upload build
+      - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "Interactive Birthday Gift/dist"
+          path: dist
 
   deploy:
     needs: build
@@ -54,6 +50,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
